@@ -1,0 +1,65 @@
+#include <stdio.h>
+
+float menu(int op, float preco1, float preco2, float preco3, float preco4){
+    float preco_final = 0;
+
+    switch(op){
+        case 1:
+            preco_final = preco1;
+            printf("O produto escolhido foi leite: %.2f\n", preco_final);
+            break;
+
+        case 2:
+            preco_final = preco2;
+            if (preco_final > 45.00){
+                preco_final = preco2 - (preco_final * 0.10);
+                printf("Desconto de 10%% aplicado\n");
+            }
+            printf("O produto escolhido foi queijo coalho: %.2f\n", preco_final);
+            break;
+
+        case 3:
+            preco_final = preco3;
+            printf("O produto escolhido foi iogurte caseiro: %.2f\n", preco_final);
+            break;
+
+        case 4:
+            preco_final = preco4;
+            printf("O produto escolhido foi queijo de manteiga: %.2f\n", preco_final);
+            break;
+
+        default:
+            printf("Opcao invalida, tente novamente\n");
+            return 0;
+    }
+
+    return preco_final;
+}
+
+void mostrar_menu(){
+    printf("---1 - Leite---\n");
+    printf("---2 - Queijo coalho---\n");
+    printf("---3 - Iogurte caseiro---\n");
+    printf("---4 - Queijo de manteiga---\n");
+    printf("Digite o numero do produto desejado (0 para sair): ");
+}
+
+int main(){
+    float preco1 = 4.50, preco2 = 50.00, preco3 = 8.75, preco4 = 12.30;
+    float total = 0;
+    int op = 1;
+
+    while (op != 0){
+        mostrar_menu();
+        scanf("%d", &op);
+
+        if (op != 0){
+            float valor = menu(op, preco1, preco2, preco3, preco4);
+            total += valor;
+            printf("Total acumulado: %.2f\n\n", total);
+        }
+    }
+
+    printf("Compra finalizada! Total: %.2f\n", total);
+    return 0;
+}
